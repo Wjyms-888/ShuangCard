@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShuangCard · 藏品集</title><link rel="icon" href="brand/mark.svg">
+<link rel="stylesheet" href="shelf.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="folders.css"></head>
+<body class="archive"><script src="palette.js"></script>
+<div class="terrain" aria-hidden="true"><canvas></canvas></div><script src="terrain.js"></script>
+<header>
+<a href="index.html"><img src="brand/signature.svg" alt="ShuangCard 首页"></a>
+<nav><a href="index.html">首页</a><a href="studio.html">创作台</a><a href="#collection" aria-current="page">藏品集</a><a href="index.html#exhibit">展览馆</a></nav>
+<div class="utility"><button type="button" id="theme" data-theme aria-label="切换主题"></button><a class="new" href="studio.html">＋　开始创作</a></div>
+</header>
+<main>
+<div class="mast"><div><small id="edition"></small><h1></h1></div></div>
+<div class="subbar"><nav class="shelfTabs" aria-label="藏品集分类">
+<a id="collections" href="#collection" aria-expanded="true" aria-controls="folders">我的藏品 <span></span><i class="chev"></i></a>
+<div id="folders" hidden>
+ <button id="folder" aria-expanded="false" aria-controls="folderDrawer">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z"/></svg>
+ <b class="folderLabel">收藏夹</b><b id="currentFolder"></b><i class="chev"></i></button>
+ <div id="folderDrawer" hidden>
+  <div class="folderChoices" id="folderList" role="group" aria-label="选择收藏夹"></div>
+  <div class="folderTools"><button id="newFolder">＋ 创建收藏夹</button><button id="folderMore" title="重命名或删除当前收藏夹" aria-label="管理当前收藏夹">•••</button></div>
+ </div>
+</div>
+<a href="#drafts">草稿箱 <span></span></a></nav></div>
+<button id="importCard" aria-label="导入" title="导入 .shuangcard 文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 14v6h18v-6"/></svg>导入</button><input type="file" id="cardFile" accept=".shuangcard" hidden><div id="finder"><button id="searchOpen" aria-expanded="false" aria-controls="dictionary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索</button>
+<div id="dictionary" hidden><div class="query"><input id="query" aria-label="搜索作品" autocomplete="off" placeholder="搜索名称或描述"><button id="erase">清空</button></div>
+<div id="letters" aria-label="按首字母筛选"></div><div id="matches" aria-live="polite"></div></div></div>
+<div id="deck" hidden>
+<div id="grid" aria-label="滑动选择作品"></div>
+<div id="browse"><button id="before" aria-label="上一件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><output id="position"></output><button id="after" aria-label="下一件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="pagination"><button id="prevPage" aria-label="上一页">‹</button><span id="pageIndex"></span><button id="nextPage" aria-label="下一页">›</button></div></div>
+<div id="cardInfo"><div class="createdLine"><span>创作时间</span><time id="createdAt"></time></div><h2 aria-live="polite"></h2><p></p>
+<div class="bookTools"><a id="readWork"></a><button id="organize" aria-label="管理当前作品" aria-expanded="false" aria-controls="manage">•••　管理</button></div>
+<div id="manage" hidden><div class="actions"></div><div id="quota"></div></div>
+</div></div>
+<div id="noResults" hidden><h2>没有匹配的作品</h2><button id="resetSearch">清除筛选</button></div><div id="empty" hidden><a class="prints" href="studio.html" aria-label="新建卡片"><i></i><i></i><i></i></a><h2></h2><a href="studio.html">去创作台　↗</a></div>
+
+</main>
+<dialog><form method="dialog"><small>SHUANGCARD　 /　 删除确认</small><h2></h2><p></p><div><button value="cancel" autofocus>取消</button><button value="delete">确认删除</button></div></form></dialog>
+<dialog id="folderDialog" aria-labelledby="folderHeading"><form id="folderForm">
+<small>SHUANGCARD　 /　 收藏夹</small><h2 id="folderHeading"></h2>
+<p id="folderHint"></p><input id="folderName" maxlength="24" aria-label="收藏夹名称" placeholder="收藏夹名称" required>
+<div class="folderChoices" role="group" id="targetFolder" aria-label="目标收藏夹"></div>
+<p id="folderError" role="alert"></p>
+<div><button id="deleteFolder" type="button">删除收藏夹</button><button type="button" id="cancelFolder">取消</button><button id="submitFolder">确认</button></div>
+</form></dialog>
+<dialog id="importDialog" aria-labelledby="importTitle"><form>
+<small>SHUANGCARD　 /　 导入藏品</small>
+<section><img id="importPreview" alt=""><h2 id="importTitle"></h2></section>
+<p>选择收藏夹 · 同名作品将另存一份</p>
+<div class="folderChoices" id="importFolders" role="group" aria-label="目标收藏夹"></div>
+<p id="importError" role="alert"></p>
+<div><button type="button" id="cancelImport">取消</button><button type="button" id="confirmImport">确认导入</button></div>
+</form></dialog><output id="notice" role="status" hidden></output>
+<script src="shelf.bundle.js"></script>
+</body></html>
+

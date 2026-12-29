@@ -1,0 +1,16 @@
+@import url('projection.css');
+.tunnel{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;background:#090909;transition:opacity .55s}
+#panes{position:absolute;inset:0;perspective:82vw;transform:translate(calc(var(--px)*.6),calc(var(--py)*.5))}
+.wing{position:absolute;top:0;bottom:0;width:50%;left:0;transform-style:preserve-3d;transform:translateX(-100%) rotateY(48deg);transition:transform 1s var(--ease)}
+.wing:last-child{left:50%;transform:translateX(100%) rotateY(-48deg) scaleX(-1)}
+.exhibit .wing{transform:rotateY(49deg)}
+.exhibit .wing:last-child{transform:rotateY(-49deg) scaleX(-1)}
+.wing div{position:absolute;left:calc(var(--n)*18%);width:16.5%;height:94%;top:3%;background:linear-gradient(#0007,transparent 40%,#000a),var(--art) calc(var(--n)*24%) 37%/620% auto;box-shadow:0 0 0 1px #fff2;filter:saturate(.78);opacity:calc(.97 - .12 * var(--n));transform:translateZ(calc(var(--n)*-2vw)) translateY(calc(var(--offset)*1%));animation:float 9s alternate ease-in-out infinite;animation-delay:calc(-1.6s * var(--n))}
+.wing:last-child div{animation-delay:calc(-2.2s * var(--n) - 3s)}
+@keyframes float{from{translate:0 -4%}to{translate:0 4%}}
+.still .wing div,body:not(.exhibit) .wing div{animation-play-state:paused}
+.tunnel:after{content:'';position:absolute;inset:0;background:linear-gradient(#050505e8,transparent 25%,transparent 64%,#050505ed),radial-gradient(ellipse at center,#060707 7%,transparent 72%)}
+.exhibit .tunnel{opacity:1}
+
+@media(max-width:760px){.wing div{background-size:cover;height:76%;top:10%}}
+@media(prefers-reduced-motion:reduce){.wing div{animation:none}}

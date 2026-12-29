@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="brand/mark.svg"><title>ShuangCard · 创作台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 48% 38%,#faf9f4,#e7e4da);color:#282b27;font:14px "Microsoft YaHei",sans-serif;min-height:100svh;display:flex;flex-direction:column}
+header,footer,nav,button,header strong,.colors{display:flex;align-items:center}
+header,footer{margin:0 4%;justify-content:space-between;height:10svh;min-height:67px}
+header{border-bottom:1px solid #41331a28}
+strong{font:24px Georgia;letter-spacing:-1px;gap:12px}
+strong img{width:clamp(155px,16vw,194px);height:auto}
+small,code{font:11px Consolas,monospace;letter-spacing:2px;color:#756f62}
+button{background:none;border:0;font:inherit;cursor:pointer;color:inherit;padding:11px 17px;gap:9px;letter-spacing:1px;transition:.2s;border-radius:5px}
+button:hover{background:#0001}
+button[aria-pressed=true]{color:white;background:#303633;box-shadow:0 2px 4px #0002}
+main{position:relative;flex:1;min-height:420px;display:grid;place-items:center;isolation:isolate}
+#stage{position:absolute;inset:0 20%;touch-action:none;cursor:grab;z-index:1}
+#stage:active{cursor:grabbing}
+canvas{display:block;width:100%;height:100%}
+#shadow{position:absolute;background:#201706;opacity:.32;width:min(35vh,27vw);height:4%;border-radius:50%;filter:blur(14px);bottom:5%;z-index:-1}
+aside,section{position:absolute;z-index:2}
+aside{left:9%}section{right:8%;width:150px}
+h1{font:normal clamp(38px,4.4vw,76px) SimSun,serif;letter-spacing:.11em;margin:18px 0}
+p{font:15px SimSun,serif;letter-spacing:3px}
+aside:after{content:'';display:block;width:30px;height:2px;background:#934532;margin-top:28px}
+.colors{gap:13px;margin:20px 0 26px}
+.colors button{background:var(--c);border-radius:50%;width:35px;height:35px;padding:0;box-shadow:inset 1px 2px 4px #fff6,inset -1px -2px 3px #0003}
+.colors button[aria-pressed=true]{outline:1px solid #705f48;outline-offset:4px}
+section>button{width:100%;border-top:1px solid #41331a28;border-radius:0;padding:16px 0;justify-content:space-between}
+nav{border:1px solid #41331a30;border-radius:9px;padding:4px;gap:3px;background:#ffffff47}
+footer{height:12svh;min-height:82px;border-top:1px solid #41331a28}footer>*:not(nav){width:23vw;font-size:12px;letter-spacing:1px}footer code{text-align:right}
+#err{max-width:260px}
+@media(max-width:850px){
+aside{top:2%;left:5%}aside:after,aside p,footer>*:not(nav),header small,section small{display:none}
+h1{font-size:26px;margin:6px 0}main{min-height:470px}
+#stage{inset:8% 0 12%}#shadow{bottom:16%;width:47vw}
+section{bottom:0;right:5%;width:90%;display:flex;align-items:center;justify-content:space-between}
+.colors{margin:10px 0}.colors button{width:28px;height:28px}
+section>button{width:auto;gap:6px;border:none;font-size:13px}
+footer{justify-content:center}strong{font-size:21px}
+}
+</style><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="atelier.css">
+<body class="workbench"><script src="palette.js"></script>
+<div class="terrain" aria-hidden="true"><canvas></canvas></div><script src="terrain.js"></script>
+<header><a href="index.html" title="返回首页"><strong><img src="brand/signature.svg" alt="ShuangCard"></strong></a><div class="studioNav"><a href="index.html">首页</a><b aria-current="page">创作台</b><a href="library.html">藏品集</a><a href="index.html#exhibit">展览馆</a></div><div class="saveActions"><button type="button" id="theme" data-theme aria-label="切换主题"></button><button id="draftSave">存草稿</button><button id="finishWork">完成作品</button></div></header>
+<main>
+<div id="shadow"></div><div id="stage" aria-label="卡片预览，拖动倾斜，轻点触发特效" tabindex="0"></div>
+<button class="pull" id="pull" aria-expanded="false" aria-controls="layers" title="打开图层，可向右拖动"><span class="miniDeck" aria-hidden="true"><i></i><i></i><i></i></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>图层<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<aside id="layers" class="tray" inert aria-label="图层抽屉">
+<div class="trayTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><b>图层</b><button class="closeTray" aria-label="收起图层"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="layerWell">
+<div class="slot" id="filmRow"><button id="filmLayer" aria-pressed="false"><i aria-hidden="true">✦</i><span>覆膜层<em id="filmName"></em></span></button></div>
+<div id="stack"></div>
+<div class="slot" id="backRow"><button id="backLayer" aria-pressed="false"><img alt="" src="brand/gold.svg"><span>卡背<em id="backName"></em></span></button></div>
+</div><button id="clear">清空图层…</button>
+</aside>
+<section class="tray" inert aria-label="图层编辑">
+<div class="trayTop"><button id="reselect" aria-label="返回图层"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button><h2 id="title"></h2><button class="closeTray" aria-label="收起设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div id="filmPanel" hidden>
+<h3>整卡正面覆膜</h3>
+<p>覆盖五层合成后的正面。转动卡片，观察光线随角度的变化。</p>
+<label>工艺<select id="filmType"></select></label>
+<div id="filmControls" hidden>
+<label>强度<input id="filmStrength" type="range" min="0" max="100"><output></output></label>
+<label>方向<input id="filmAngle" type="range" min="-180" max="180"><output></output></label>
+<label class="fxCheck"><input type="checkbox" id="filmProtect">减弱文字上的覆膜</label>
+<div class="row"><button id="filmCompare">按住看无膜</button><button id="filmReset">移除覆膜</button></div>
+</div>
+</div>
+<div id="frontControls">
+<div class="fxTabs"><button id="baseTab">图层设置</button><button id="fxTab">动态特效</button></div>
+<div id="basePanel">
+<div id="writing">
+<label>卡名<input id="copy" maxlength="32"></label>
+<div class="row"><label><input type="checkbox" id="bold">加粗</label><label><input type="checkbox" id="hideText">隐藏文字</label><input id="ink" type="color" aria-label="文字颜色"></div></div>
+<div id="picture"><input type="file" hidden id="file" accept="image/jpeg,image/webp,image/png"><button id="upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg>上传图片</button><p id="note"></p></div>
+<label>图层材质<select id="material"></select></label><button id="editMasks"></button><div id="ranges"></div>
+<div class="row"><button id="reset">重置变换</button><button id="remove">移除</button></div>
+</div>
+<div id="fxPanel" hidden>
+<div id="fxList"></div>
+<label>作用范围<select id="fxScope"></select></label>
+<p id="fxScopeHint" hidden>各范围独立启用。切换后，原范围的效果会继续播放。</p>
+<label class="fxCheck"><input type="checkbox" id="fxEnabled"><span id="fxLabel"></span></label>
+<button id="fxMasks">编辑选区 ↗</button>
+<label>强度<input id="fx-strength" type="range" min="0" max="100"><output></output></label>
+<label>速度<input id="fx-speed" type="range" min="10" max="250"><output></output></label>
+<label>方向<input id="fx-direction" type="range" min="-75" max="75" step="1"><output></output></label>
+<label>风速<input id="fx-wind" type="range" min="0" max="150"><output></output></label>
+<label>风向<input id="fx-bearing" type="range" min="-180" max="180"><output></output></label>
+<label>间隔<input id="fx-interval" type="range" min="1.5" max="12" step="0.5"><output></output></label>
+<label>光色<input type="color" id="fxColor"></label>
+<label>触发<select id="fxTrigger"><option value="auto">自动循环</option><option value="tap">轻触卡面</option></select></label>
+<p id="fxHint"></p>
+<div class="row"><button id="fxPause">暂停全部特效</button><button id="fxReset">重置此项</button></div>
+</div>
+</div>
+<div id="backControls" hidden>
+<div class="backModes"><button id="solidMode">纯色</button><button id="gradientMode">渐变色</button></div>
+<div id="blendControls" hidden>
+ <div class="row"><small>渐变色点</small><button id="middleToggle"></button></div>
+ <div id="blendStrip">
+  <button data-stop="color" aria-label="起始色"></button>
+  <button data-stop="middle" aria-label="中间色"></button>
+  <button data-stop="end" aria-label="结束色"></button>
+ </div>
+ <div class="angleControl">
+  <button id="dialAngle" title="拖动调整方向，点击旋转 45°" aria-label="旋转渐变方向"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></button>
+  <label>渐变方向<output id="angleValue" for="backAngle"></output><input type="range" min="0" max="360" id="backAngle"></label>
+ </div>
+</div>
+<div class="row"><small id="swatchLabel">参考色</small><button id="backReset">恢复默认</button></div>
+<div class="colors"></div>
+<label class="backPicker"><input type="color" id="backColor" aria-label="自定义卡色">自定义颜色<code id="backHex"></code></label>
+<p>配色同步用于卡背和正面未覆盖的区域，保留金属边缘与刻纹。</p>
+</div>
+</section>
+<div class="lensTools">
+<button id="lens" aria-expanded="false" aria-controls="depth"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M22 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg></i>景深</button>
+<div id="depth" hidden><div><button id="flat">平面</button><button id="deep">景深</button></div><label><input type="range" id="power" aria-label="视差强度" min="0" max="150" value="100"><output id="amount">100%</output></label></div>
+</div>
+<div class="benchDock">
+<button id="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+<button id="flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V5l12-3v6m0 7v4L5 22v-6M3 10c-8 7 24 7 18 0m-3 2 3-2 2 3"/></svg>翻面</button>
+<button id="tryShow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>试展</button>
+</div>
+</main>
+<dialog id="clearDialog"><form method="dialog"><h2>清空图层？</h2><p>会移除正面的文字与上传素材，保留卡背。此操作无法撤销。</p><div class="saveActions"><button value="cancel" autofocus>取消</button><button value="clear" class="danger">确认清空</button></div></form></dialog>
+<dialog id="masks" aria-labelledby="maskTitle">
+<div class="row"><h2 id="maskTitle"></h2><button id="cancelMask">取消</button><button id="saveMask">应用</button></div>
+<div class="maskLayout">
+<div class="drawing"><canvas id="pad" aria-label="遮罩画布"></canvas></div>
+<div id="proof"></div>
+<div class="maskTools">
+<div class="row zoomBar"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomFit" title="适应画布">100%</button><button id="zoomIn" aria-label="放大">＋</button><button id="panView">平移</button></div>
+<p>按住 Ctrl 滚轮缩放、拖动平移。点击百分比复位。</p>
+<div class="row" id="tabs"><button>选区 1</button><button>选区 2</button><button>选区 3</button></div>
+<label>局部材质<select id="localMaterial"></select></label>
+<label>强度<input id="amountLocal" type="range" min="0" max="100"><output></output></label>
+<label><input type="checkbox" id="enabled">启用局部材质</label>
+<div class="row"><button id="pen">画笔</button><button id="erase">橡皮</button><button id="undo">撤销</button><button id="redo">重做</button></div>
+<label>边缘渐变<input type="range" id="feather" min="0" max="100" value="0"><output>0%</output></label>
+<label>笔径<input type="range" id="widthMask" min="1" max="240" value="48"><output></output></label>
+<div class="row"><button id="invert">反选</button><button id="fillMask">全选</button><button id="clearMask">清空</button></div>
+<input type="file" id="maskFile" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="row"><button id="uploadMask">导入灰度图</button><button id="exportMask">导出 PNG</button></div>
+<p>在原图上涂抹，红色表示选区。拖动卡片查看效果。渐变为 0 时保留原边缘。重叠时高编号选区优先。</p>
+<p>导入会铺满原图。白色生效，黑色或透明处不生效。更换图片会清除该层遮罩，删除选区会移除关联特效。</p>
+</div></div></dialog>
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="proof.css">
+<dialog id="showroom"><div class="tunnel"><div id="panes"></div></div>
+<div id="live"></div><div class="toolbar"><button id="exitShow">← 返回编辑</button><strong id="showName"></strong><button id="turnShow">翻面 ↻</button></div></dialog>
+<dialog id="saveDialog" aria-labelledby="saveTitle"><form id="saveForm">
+<small>SHUANGCARD　 /　 STUDIO</small>
+<h2 id="saveTitle"></h2>
+<div id="saveFields">
+<label>藏品名<input id="collectionTitle" maxlength="32"></label>
+<label>藏品描述<textarea id="collectionDesc" rows="4" maxlength="500" placeholder="写下创作灵感或想分享的细节（选填）"></textarea></label>
+</div>
+<div id="destinationList" hidden role="group" aria-label="选择收藏夹"></div><p id="saveHint"></p><p id="saveError" role="alert"></p>
+<div class="saveActions"><button type="button" id="stay">取消</button><button type="button" id="discard">不保存离开</button><button id="saveSubmit">收入藏品集</button></div>
+</form></dialog>
+<script src="bundle.js"></script></html>
+
+

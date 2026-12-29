@@ -1,0 +1,8 @@
+#tryShow{margin-right:auto}
+#showroom{--px:0px;--py:0px;position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:#090909;color:#fff;border:none;overflow:hidden}
+#showroom.exhibit .wing div{animation-play-state:running}
+#live #stage{inset:7% 15% 11%;height:auto}
+.toolbar{position:absolute;bottom:3%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+#showName{font:22px var(--serif,SimSun);max-width:40%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.toolbar button{background:#111b;border:1px solid #fff5;padding:10px 15px;border-radius:22px}
+@media(max-width:760px){#live #stage{inset:10% 0 13%}#showName{font-size:15px}}

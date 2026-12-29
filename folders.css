@@ -1,0 +1,145 @@
+body.archive .subbar{z-index:18;display:block}
+.archive .shelfTabs{width:clamp(214px,17.5vw,310px);grid-template-columns:minmax(0,1fr);background:var(--glaze);backdrop-filter:blur(24px)}
+.archive .shelfTabs a{gap:12px}
+.archive .shelfTabs a span{margin-left:auto}
+.chev{width:7px;height:7px;border-right:1.6px solid;border-bottom:1.6px solid;rotate:45deg;transition:rotate .35s var(--spring);margin:-3px 3px 0 0;flex:none}
+[aria-expanded=true]>.chev{rotate:225deg;translate:0 3px}
+#folders,#folderDrawer{animation:unfold .32s var(--spring);transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:translateY(-5px) scaleY(.93)}}
+#folders{position:relative;margin:1px 3px 2px 8px;padding-left:10px}
+#folders:before{content:"";position:absolute;left:0;top:0;width:10px;height:21px;border:solid var(--metal);border-width:0 0 1px 1px;border-radius:0 0 0 9px}
+#folder,.archive .folderChoice{display:flex;align-items:center;gap:9px;min-width:0;width:100%;min-height:43px;text-align:left;padding:8px 11px;border:0;border-radius:13px;color:var(--fg);font:13px 'Microsoft YaHei';box-shadow:none;background:transparent}
+#folder svg{width:18px;flex:none;fill:none;stroke:var(--verm);stroke-width:1.6}
+#folders b,.folderChoice b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+#folder[aria-expanded=true],#folder:hover,.archive .folderChoice:hover{background:var(--well)}
+#folderDrawer{margin:4px 0 6px;padding:5px;border-radius:17px;background:var(--well);box-shadow:var(--recess)}
+.archive .folderChoices{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;max-height:min(26svh,280px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.archive .folderChoice:before{content:"";width:6px;height:6px;background:var(--muted);opacity:.4;rotate:45deg;flex:none}
+.archive .folderChoice[aria-pressed=true]{background:var(--panel);box-shadow:var(--raised);color:var(--fg)}
+.archive .folderChoice[aria-pressed=true]:before{background:var(--verm);opacity:1}
+.folderChoice small{font:11px var(--mono);color:var(--muted);letter-spacing:0}
+.folderTools{display:flex;gap:5px;margin-top:6px}
+.folderTools button{background:var(--glaze);box-shadow:var(--raised);border-radius:12px;min-height:37px;font-size:12px}
+.folderTools button:hover{translate:0 -1px;color:var(--verm)}
+#newFolder{flex:1;background:var(--enamel);color:var(--enameled)}
+#folderMore{width:36px}
+#importFolders,#targetFolder{background:var(--well);padding:6px;box-shadow:var(--recess);border-radius:17px}
+@media(max-width:950px){
+ .archive .shelfTabs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);width:min(89vw,320px);justify-content:stretch}
+ .archive .shelfTabs a{padding:11px 14px}
+ #folders{grid-column:1/-1;grid-row:2;margin:0 5px}
+ #folderDrawer{max-height:42svh}
+}
+#folderDialog input{border-radius:14px;font:15px "Microsoft YaHei";width:100%;padding:14px;border:1px solid var(--rule);background:var(--well);color:var(--fg);box-shadow:var(--recess)}
+#folderDialog form>div:last-child{flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:25px}
+#folderDialog form>div:last-child button{padding:12px 15px}
+#folderDialog #submitFolder{background:var(--enamel);color:var(--enameled)}
+#folderDialog #deleteFolder{margin-right:auto;color:var(--verm)}
+#folderDialog #folderError{color:var(--verm)}
+#folderDialog p:empty{display:none}
+.archive #folders[hidden],#folderDialog [hidden]{display:none}
+.archive #manage{max-height:50svh;overflow:auto}
+.archive .actions button{border-radius:14px}
+.archive .actions .delete{min-height:36px;background:var(--well);box-shadow:none}
+@media(max-width:950px){
+ body.archive .subbar{top:1%;gap:7px;justify-items:center}
+
+ .archive:not(.drafts) #grid{inset:17% 0 27%}
+ .archive:not(.drafts) #empty{padding-top:110px}
+}
+@media(max-width:950px) and (max-height:760px){
+ body.archive:not(.drafts){--card:min(42vw,25svh)}
+ .archive:not(.drafts) #grid{inset:20% 0 33%}
+}
+
+.archive #empty .prints{--fan:min(var(--card),27svh,20vw);width:var(--fan);height:calc(var(--fan)*1.28);margin:3vh auto calc(var(--fan)*.37)}
+.archive #empty .prints i{left:7%}
+@media(min-width:951px){
+ .archive #folderList{max-height:clamp(85px,calc(74svh - 405px),300px)}
+
+ .archive .subbar{max-height:calc(87% - clamp(90px,8vw,150px));overflow:auto;scrollbar-width:thin;border-radius:22px;box-shadow:var(--float)}
+}
+@media(max-width:950px){
+ .archive #empty .prints{--fan:min(34vw,21svh)}
+ .archive .shelfTabs a{gap:6px;padding-inline:11px}
+ .archive .shelfTabs #folders{min-width:0}
+}
+
+#folder[aria-expanded=true] #currentFolder,#folder[aria-expanded=false] .folderLabel{display:none}
+.archive .folderChoice b{min-width:0}
+
+.archive .cover canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.archive #finder{position:absolute;right:4%;top:5%;z-index:21;display:grid;justify-items:end;gap:11px}
+#importCard,#searchOpen,#resetSearch{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:25px;box-shadow:var(--raised);background:var(--glaze);border:1px solid var(--rule);color:var(--fg)}
+#importCard svg,#searchOpen svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+#searchOpen[aria-expanded=true],#importCard:hover,#searchOpen:hover,#resetSearch:hover{background:var(--enamel);color:var(--enameled)}
+#searchOpen.filtered:after{content:"";width:7px;height:7px;background:var(--metal);rotate:45deg}
+#dictionary{position:absolute;top:calc(100% + 10px);right:0;width:min(365px,91vw);background:var(--glaze);backdrop-filter:blur(32px);border:1px solid var(--rule);box-shadow:var(--float);border-radius:28px 8px 28px 28px;padding:17px;animation:unfold .38s var(--spring)}
+.query{display:flex;align-items:center;padding:5px 10px 5px 15px;gap:8px;background:var(--well);box-shadow:var(--recess);border-radius:16px}
+.query input{min-width:0;flex:1;height:34px;font:15px "Microsoft YaHei";color:var(--fg);border:0;background:transparent}
+.query:focus-within{box-shadow:var(--recess),0 0 0 1px var(--metal)}
+.query input:focus{outline:none}
+#erase{color:var(--verm);font-size:12px;padding:6px}
+#letters{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}
+#letters button{height:37px;border-radius:50%;font:500 15px var(--mono);transition:transform .3s var(--spring),background .25s}
+#letters button:nth-last-child(-n+2){font:12px 'Microsoft YaHei';padding:0}
+#letters button:hover{background:var(--well);transform:translateY(-3px);color:var(--verm)}
+#letters button[aria-pressed=true]{background:var(--enamel);color:var(--enameled);box-shadow:var(--raised)}
+#matches{font-size:12px;letter-spacing:.12em;color:var(--muted);border-top:1px solid var(--rule);padding:13px 6px 0}
+#noResults{position:absolute;top:48%;left:50%;translate:-50% -50%;display:grid;justify-items:center;gap:12px;white-space:nowrap}
+.archive #cardInfo{border-radius:6px 28px 28px 28px;padding:22px 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 92%,var(--metal)),var(--glaze) 70%);width:clamp(270px,23vw,386px)}
+.createdLine{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font:11px var(--mono);padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--rule)}
+.createdLine span{letter-spacing:.14em}
+.createdLine span:before{content:'✦';margin-right:7px;color:var(--verm)}
+.archive #cardInfo h2{font:600 clamp(24px,2vw,40px)/1.25 'Songti SC',SimSun,serif;letter-spacing:.05em;overflow-wrap:anywhere}
+.archive .bookTools>*{border-radius:20px}
+#pagination{display:flex;align-items:center;gap:5px;padding-left:12px;border-left:1px solid var(--rule);font:12px var(--mono);white-space:nowrap}
+.archive #pagination button{width:34px;height:34px;font-size:21px}
+#pagination button:disabled{opacity:.4;cursor:default}
+.archive #browse{gap:9px}
+@media(max-width:950px){
+ .archive #finder{top:1.5%;right:3%}
+ #searchOpen{font-size:0;gap:0;padding:11px}
+ .archive .shelfTabs{width:min(71vw,320px)}
+ .archive .shelfTabs a{padding-inline:8px;font-size:12px}
+ .archive #cardInfo{padding:14px 17px;width:min(90vw,400px);bottom:2%}
+ .createdLine{padding-bottom:7px;margin-bottom:8px}
+ .archive #cardInfo h2{font-size:21px}
+ .archive #browse{bottom:calc(2% + 177px);gap:3px}
+ .archive #position{padding:5px;font-size:12px;white-space:nowrap}
+ #pagination{padding-left:6px;gap:3px}
+ .archive #pagination button{height:28px;width:28px}
+ .archive #grid,.archive:not(.drafts) #grid{inset:16% 0 35%}
+ body.archive,body.archive:not(.drafts){--card:min(43vw,25svh)}
+}
+
+@media(max-width:950px){
+
+ .archive #cardInfo p{white-space:nowrap;text-overflow:ellipsis;display:block}
+}
+@media(max-width:950px) and (max-height:730px){
+ body.archive #grid{--card:min(38vw,22svh)}
+ body.archive:not(.drafts) #grid{inset:17% 0 37%}
+ .archive #browse{bottom:calc(2% + 156px)}
+ .archive #cardInfo{padding-block:10px}
+ .createdLine{margin-bottom:4px;padding-bottom:4px}
+}
+
+.archive #grid article,.archive #grid article:not(.picked):hover{will-change:transform;filter:none;transition:transform .48s cubic-bezier(.22,.76,.23,1)}
+.archive #grid article.behind{transform:translateX(calc(var(--d)*var(--drift)*.79)) translateY(5%) rotate(calc(var(--d)*11deg)) scale(.89)}
+.archive #grid .cover:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:#10181b;opacity:.24;transition:opacity .32s}
+.archive #grid :is(.picked,article:hover) .cover:before{opacity:0}
+.archive #grid .cover canvas{animation:revealLive .24s ease-out}
+@keyframes revealLive{from{opacity:0}}
+
+.archive #importCard{position:absolute;top:5%;right:calc(4% + 124px);z-index:19}
+.archive.drafts #importCard{display:none}
+.archive:not(.drafts) .actions .delete{grid-column:auto}
+#importDialog section{display:flex;align-items:center;gap:22px;margin-top:20px}
+#importPreview{width:76px;border-radius:6px;box-shadow:var(--raised)}
+#importTitle{margin:0;overflow-wrap:anywhere;font-size:clamp(18px,4vw,28px)}
+#importDialog #importFolders{display:grid;max-height:30vh;overflow:auto}
+#importError:empty{display:none}
+#importDialog #confirmImport{background:var(--enamel);color:var(--enameled)}
+#importDialog form>div:last-child{margin-top:20px}
+@media(max-width:950px){.archive #importCard{left:2%;right:auto;top:1.5%;font-size:0;gap:0;padding:11px}}

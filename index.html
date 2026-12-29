@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShuangCard · 数字典藏</title>
+<link rel="icon" href="brand/mark.svg"><link rel="stylesheet" href="nocturne.css">
+
+<link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="folio.css"></head>
+<body class="loading landing"><script src="palette.js"></script>
+<script>
+if(/^#(exhibit|solo\/|view\/)/.test(location.hash))document.body.classList.add('exhibit')
+
+</script>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 28 20"><path d="M1 10h25m-8-8 8 8-8 8"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M7 8V4l10-2v6m0 8v6l-10-2v-4M4 9c-7 6 13 9 18 3 1-2-1-3-3-4M5 5 4 9l5 1"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+
+<div class="tunnel" aria-hidden="true"><div id="panes"></div></div>
+<div id="atmosphere" aria-hidden="true"><div class="eclipse"></div><div class="orbital"></div><canvas class="ribbons"></canvas><div class="motes"></div></div>
+<div class="page">
+<header>
+<a class="brand" href="#home" aria-label="ShuangCard 首页"><img src="brand/signature.svg" alt="ShuangCard"></a>
+<nav><a href="#home" aria-current="page">首页</a><a href="studio.html">创作台</a><a href="library.html">藏品集</a><a href="#exhibit">展览馆</a></nav>
+<div class="utility"><button type="button" id="theme" data-theme aria-label="切换主题"></button><a class="make" href="studio.html"><span>＋</span>开始创作</a></div>
+<button type="button" data-theme class="showTheme" aria-label="切换主题"></button><span class="hHint">按 <kbd>H</kbd> 进入沉浸模式</span><a class="leave" href="#home"><svg><use href="#close"/></svg><span>退出展览</span></a>
+</header>
+<main>
+<div id="vacant" hidden><img src="brand/mark.svg" alt=""><h2>展览馆尚未布展</h2><p>在藏品集选择「加入展览馆」，最多可展出五件作品。</p><a class="enter" href="library.html">前往藏品集　↗</a></div>
+
+<article aria-live="polite">
+<div class="eyebrow"><i></i> 精选典藏 <span></span> <small id="vol"></small></div>
+<div class="titleBlock">
+ <div class="heading"><h1></h1></div>
+ 
+ <div class="actions"><button id="detail" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm0 15q0-3 3-3h13M9 3v12"/></svg>作品详情<svg><use href="#arrow"/></svg></button></div>
+</div>
+</article>
+<div class="axis">
+<div class="shadow"></div>
+<div id="stage" tabindex="0" role="button" aria-label="拖动倾斜　·　轻点触发特效"><img id="poster" hidden alt=""></div>
+</div>
+
+<button class="caption" id="inspect" aria-haspopup="dialog">
+ <span class="plateIndex"><svg viewBox="0 0 48 32" aria-hidden="true"><ellipse cx="24" cy="16" rx="22" ry="8" transform="rotate(-25 24 16)"/><circle cx="24" cy="16" r="14"/><path d="M24 6Q24 16 33 16Q24 16 24 26Q24 16 15 16Q24 16 24 6Z" fill="currentColor"/></svg><span id="plaqueSeries"></span><span id="pieceNo"></span></span>
+ <span id="caption"></span>
+ <span class="plaqueLink">作品详情 <svg viewBox="0 0 52 22" aria-hidden="true"><path d="M1 11H49M41 3l8 8-8 8"/></svg></span>
+</button>
+</main>
+<footer>
+<div class="count"><button id="prev" aria-label="上一张"><svg><use href="#arrow"/></svg></button><strong>01</strong><span>/　02</span><button id="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button></div>
+<div id="rail"></div><div class="track"><i></i></div>
+
+<div id="turnTrack" tabindex="0" role="slider" aria-label="滑动翻面" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="正面">
+<svg viewBox="0 0 200 60"><path d="M18 20 Q100 56 182 20" class="orbitLine"/><path class="ticks" d="M18 26 Q100 62 182 26"/><circle cx="18" cy="20" r="3"/><circle cx="182" cy="20" r="3"/><g id="pearl" transform="translate(18 20)"><circle r="12"/><path d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/></g></svg><span>滑动翻面</span></div>
+</footer>
+</div>
+<output id="storageWarning" hidden></output><dialog id="sheet" aria-labelledby="workTitle">
+<button id="dismiss" aria-label="关闭" autofocus><svg><use href="#close"/></svg></button>
+<div id="plate"><div id="liveCard"></div><div id="trackSlot"></div></div>
+<div class="info"><small id="series"></small><h2 id="workTitle"></h2>
+<div class="rule" aria-hidden="true">✦</div>
+<h3>藏品描述</h3><p id="story"></p>
+<div class="date"><h3 id="dateLabel">创作时间</h3><time id="created"></time></div>
+</div>
+</dialog>
+<script src="home.bundle.js"></script>
+</body></html>
+
+

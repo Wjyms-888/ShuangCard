@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 787 130"><title>ShuangCard</title><g fill="#a33b28" transform="translate(0 2) scale(1.18)"><path d="M99 4C74 8 15 16 12 39C11 49 21 54 34 55L74 35C50 40 34 40 34 36C34 32 59 23 81 23Z M1 96C26 92 85 84 88 61C89 51 79 46 66 45L26 65C50 60 66 60 66 64C66 68 41 77 19 77Z"/></g><g transform="translate(138 23)"><g fill="#172b28" fill-rule="evenodd" transform="matrix(1 0 -.19 1 15 3)"><path transform="translate(0 0)" d="M75 2L61 16H32C21 16 19 24 30 27L52 33C80 41 71 70 42 70H0L15 56H43C53 56 55 48 45 45L22 39C-5 32 2 2 33 2Z"/>
+<path transform="translate(76 0)" d="M3 70V7L19 0V21H35Q57 21 57 40V70H41V42Q41 33 32 33H19V70Z"/>
+<path transform="translate(138 0)" d="M57 21V70H25Q3 70 3 51V27L19 21V49Q19 58 28 58H41V21Z"/>
+<path transform="translate(200 0)" d="M57 21V70H24Q3 70 3 48Q3 21 30 21ZM41 33H31Q19 33 19 46Q19 58 29 58H41Z"/>
+<path transform="translate(262 0)" d="M3 70V21H35Q57 21 57 40V70H41V42Q41 33 32 33H19V64Z"/>
+<path transform="translate(324 0)" d="M57 21V69Q57 91 31 91H-34L-4 79H31Q41 79 41 70H25Q3 70 3 48Q3 21 30 21ZM41 33H31Q19 33 19 46Q19 58 29 58H41Z"/>
+<path transform="translate(390 0)" d="M74 2L59 16H40C16 16 12 56 36 56H69L54 70H32C-10 70 -3 2 40 2Z"/>
+<path transform="translate(460 0)" d="M57 21V70H24Q3 70 3 48Q3 21 30 21ZM41 33H31Q19 33 19 46Q19 58 29 58H41Z"/>
+<path transform="translate(522 0)" d="M3 70V42Q3 21 26 21H48L35 35H28Q19 35 19 44V70Z"/>
+<path transform="translate(566 0)" d="M41 21V7L57 0V70H24Q3 70 3 48Q3 21 30 21ZM41 33H31Q19 33 19 46Q19 58 29 58H41Z"/>
+</g></g></svg>
