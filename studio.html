@@ -38,7 +38,7 @@ section{bottom:0;right:5%;width:90%;display:flex;align-items:center;justify-cont
 section>button{width:auto;gap:6px;border:none;font-size:13px}
 footer{justify-content:center}strong{font-size:21px}
 }
-</style><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="atelier.css">
+</style><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="atelier.css?v=111">
 <body class="workbench"><script src="palette.js"></script>
 <div class="terrain" aria-hidden="true"><canvas></canvas></div><script src="terrain.js"></script>
 <header><a href="index.html" title="返回首页"><strong><img src="brand/signature.svg" alt="ShuangCard"></strong></a><div class="studioNav"><a href="index.html">首页</a><b aria-current="page">创作台</b><a href="library.html">藏品集</a><a href="index.html#exhibit">展览馆</a></div><div class="saveActions"><button type="button" id="theme" data-theme aria-label="切换主题"></button><button id="draftSave">存草稿</button><button id="finishWork">完成作品</button></div></header>
@@ -85,11 +85,18 @@ footer{justify-content:center}strong{font-size:21px}
 <label>强度<input id="fx-strength" type="range" min="0" max="100"><output></output></label>
 <label>速度<input id="fx-speed" type="range" min="10" max="250"><output></output></label>
 <label>方向<input id="fx-direction" type="range" min="-75" max="75" step="1"><output></output></label>
-<label>风速<input id="fx-wind" type="range" min="0" max="150"><output></output></label>
+<label hidden>水珠<input id="fx-drops" type="range" min="0" max="100"><output></output></label>
+<label hidden>热浪<input id="fx-heat" type="range" min="0" max="100"><output></output></label>
+<label>风速<input id="fx-wind"  type="range" min="0" max="150"><output></output></label>
 <label>风向<input id="fx-bearing" type="range" min="-180" max="180"><output></output></label>
 <label>间隔<input id="fx-interval" type="range" min="1.5" max="12" step="0.5"><output></output></label>
 <label>光色<input type="color" id="fxColor"></label>
 <label>触发<select id="fxTrigger"><option value="auto">自动循环</option><option value="tap">轻触卡面</option></select></label>
+<div class="fxSub" id="rippleOrigin" hidden>
+ <div class="row"><b>涟漪中心</b><button id="fxMiddle">回到中心</button></div>
+ <label>水平<input id="fx-centerX" type="range" min="0" max="100"><output></output></label>
+ <label>垂直<input id="fx-centerY" type="range" min="0" max="100"><output></output></label>
+</div>
 <p id="fxHint"></p>
 <div class="row"><button id="fxPause">暂停全部特效</button><button id="fxReset">重置此项</button></div>
 </div>
@@ -160,6 +167,6 @@ footer{justify-content:center}strong{font-size:21px}
 <div id="destinationList" hidden role="group" aria-label="选择收藏夹"></div><p id="saveHint"></p><p id="saveError" role="alert"></p>
 <div class="saveActions"><button type="button" id="stay">取消</button><button type="button" id="discard">不保存离开</button><button id="saveSubmit">收入藏品集</button></div>
 </form></dialog>
-<script src="bundle.js"></script></html>
+<script src="bundle.js?v=111"></script></html>
 
 
