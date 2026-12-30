@@ -66,7 +66,33 @@ if(/^#(exhibit|solo\/|view\/)/.test(location.hash))document.body.classList.add('
 <div class="date"><h3 id="dateLabel">创作时间</h3><time id="created"></time></div>
 </div>
 </dialog>
-<script src="home.bundle.js"></script>
+<style>
+#bootInfo{position:fixed;left:50%;top:calc(50% + 68px);transform:translateX(-50%);z-index:99;max-width:90vw;width:max-content;padding:10px 16px;border-radius:18px;background:#182526ed;color:#fff7e9;font:13px/1.6 system-ui;text-align:center}
+body:not(.loading) #bootInfo{top:12%}
+#bootInfo button,#bootInfo a{font:inherit;color:#ffe3c5;margin-left:10px;text-decoration:underline;cursor:pointer}
+#poster:not([hidden])~canvas{visibility:hidden}
+#poster:not([hidden]){z-index:2;pointer-events:none}
+</style>
+<div id="bootInfo" hidden role="status"><span></span><button id="tryLive" hidden>重试加载</button><a href="" hidden>刷新页面</a></div>
+<script>
+function bootHelp(){
+ if(!document.body.classList.contains('loading'))return
+ var box=document.getElementById('bootInfo')
+ box.hidden=false
+ box.querySelector('span').textContent='启动较慢，请稍候或刷新重试'
+ box.querySelector('a').hidden=false
+ box.querySelector('a').href=location.href
+}
+setTimeout(bootHelp,8000)
+new MutationObserver(function(){
+ var box=document.getElementById('bootInfo')
+ if(!document.body.classList.contains('loading')&&!box.querySelector('a').hidden){
+  box.hidden=true
+  box.querySelector('a').hidden=true
+ }
+}).observe(document.body,{attributes:true,attributeFilter:['class']})
+</script>
+<script src="home.bundle.js?v=102" onerror="bootHelp()"></script>
 </body></html>
 
 
